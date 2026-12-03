@@ -18,30 +18,16 @@ const PROFILE_PHOTO = "assets/profile/nilupul.jpg";
    Needs at least 4-5 images for a smooth-looking loop. */
 const MARQUEE_IMAGES = ["assets/marquee/photo1.jpg", "assets/marquee/photo2.jpg", "assets/marquee/photo3.jpg", "assets/marquee/photo4.jpg", "assets/marquee/photo5.jpg","assets/marquee/photo6.jpg", "assets/marquee/photo7.jpg", "assets/marquee/photo8.jpg", "assets/marquee/photo9.jpg", "assets/marquee/photo10.jpg"];
 
-/* News items, newest first. "video" (mp4) and "poster" (image) are optional.
-   "details" is an optional list of short bullet points. */
-const NEWS = [
-  {
-    date: "2026/12",
-    title: "Bimanual towel folding with SO-101 arms",
-    desc: "Towel-folding task on a dual SO-101 robot arm setup, evaluated with random towel placements. The policy was trained on only 10 demonstration episodes.",
-    details: [
-      "Model: ACT (latest version)",
-      "Training: 2 h 40 min on a server with an NVIDIA A100 80GB (final training loss 0.06)",
-      "Inference: running locally on an RTX 4060 Ti PC",
-    ],
-    video: "assets/projects/Towel_folding_so101_dual.mp4",
-    poster: "assets/projects/Towel_folding_so101_dual.png",
-  },
-  {
-    date: "2025",
-    title: "Started PhD at the Basic Systems Laboratory (Doly Lab)",
-    desc: "Joined the Basic Systems Laboratory (Doly Lab, Prof. Midori Sugaya) at Shibaura Institute of Technology as a doctoral student.",
-    link: "https://www.dlab.ise.shibaura-it.ac.jp/member/",
-  },
-];
-
 const PROJECTS = [
+  {
+    tag: "Imitation Learning — Bimanual",
+    title: "Bimanual towel folding with SO-101 arms",
+    desc: "Towel-folding task on a dual SO-101 robot arm setup, evaluated with random towel placements. ACT policy trained on only 10 demonstration episodes (2 h 40 min on an A100 80GB, training loss 0.06), running inference locally on an RTX 4060 Ti PC.",
+    media: "assets/projects/Towel_folding_so101_dual.png",
+    video: "assets/projects/Towel_folding_so101_dual.mp4",
+    link: null,
+    featured: true
+  },
   {
     tag: "Teleoperation",
     title: "Robot teleoperation with motion capture",
@@ -222,29 +208,6 @@ function renderMarquee() {
   const sequence = [...items, ...items].map(itemHtml).join("");
   track.innerHTML = sequence;
   section.classList.toggle("marquee--placeholder", !hasImages);
-}
-
-function renderNews() {
-  const list = document.getElementById("news-list");
-  if (!list) return;
-
-  list.innerHTML = NEWS.map((n) => `
-    <li class="news-item reveal">
-      <span class="news-item__date">${n.date}</span>
-      <div class="news-item__body">
-        <h3 class="news-item__title">${n.link ? `<a href="${n.link}" target="_blank" rel="noopener">${n.title} ↗</a>` : n.title}</h3>
-        <p class="news-item__desc">${n.desc}</p>
-        ${n.details ? `<ul class="news-item__details">${n.details.map((d) => `<li>${d}</li>`).join("")}</ul>` : ""}
-        ${n.video ? `
-          <div class="news-item__media">
-            <video controls muted loop playsinline preload="metadata"${n.poster ? ` poster="${n.poster}"` : ""}>
-              <source src="${n.video}" type="video/mp4">
-              Your browser doesn't support embedded video.
-            </video>
-          </div>` : ""}
-      </div>
-    </li>
-  `).join("");
 }
 
 function renderProjects() {
@@ -515,8 +478,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderHeroPhoto();
   renderMarquee();
-
-  renderNews();
 
   renderProjects();
   initProjectVideoTriggers();
